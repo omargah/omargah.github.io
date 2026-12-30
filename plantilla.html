@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omar García</title>
+<meta name="description" content="Omar García estudia Medicina en la UNAM y Física en la UAM. Datos, modelos matemáticos e inteligencia artificial en salud, logística y enseñanza de ciencias.">
+<meta property="og:title" content="Omar García">
+<meta property="og:description" content="Medicina, física, datos y enseñanza de ciencias. Trayectoria y proyectos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23003d79'/%3E%3Cpath d='M0 27C8 26 10 14 16 14S24 26 32 27V26A6 6 0 0 1 26 32H6A6 6 0 0 1 0 26Z' fill='%23d59f0f'/%3E%3Cpath d='M0 28L6 26 9 28 13 25 16 5 19 25 23 19 26 27 32 28A6 6 0 0 1 26 32H6A6 6 0 0 1 0 28Z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"STIX Two Text";src:url(fonts/stix-two-text.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(fonts/libre-franklin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+/* Azul y oro de la UNAM, verde de la UAM Iztapalapa, rosa y morado de la tinción H&E (medicina)
+    y el azul de la radiación de Cherenkov (física). Cada color tiene su versión clara y oscura */
+ --papel:light-dark(#fff,#0e142b);--tinta:light-dark(#1d1d1f,#ecebe8);--gris:light-dark(#5d5f66,#a9b0c9);--raya:light-dark(#d9dade,#2d3659);
+ --unam:light-dark(#003d79,#0b3f7a);--oro:light-dark(#d59f0f,#d9a51c);--verde:light-dark(#57a519,#62b321);--rosa:#e0709f;--morado:#4a2a86;--cian:#3bb4e2;
+ --sobre:#fff;--sobre2:#d6e3f2}
+/* Color de cada pestaña: cielo (portada), azul y enlace (puntos y ligas), lomas (tonos del dibujo) */
+body,[data-panel],.t-inicio,.t-profesional,.t-habilidades,.t-actividades{--cielo:var(--unam);--enlace:light-dark(#003d79,#9cc6f3);--azul:light-dark(#003d79,#5fa0e6);--loma1:light-dark(#1f5c9c,#235d9d);--loma2:light-dark(#6a9fd6,#5a8fc8)}
+[data-panel=academicos],[data-tab=academicos],[data-panel=habilidades],[data-tab=habilidades],.t-academicos,.t-habilidades{--cielo:light-dark(#00638f,#005a82);--enlace:light-dark(#00638f,#7fd0f0);--azul:light-dark(#0083b8,#3bb4e2);--sobre2:#d3ecf7}
+[data-panel=docencia],[data-tab=docencia],.t-docencia{--cielo:light-dark(#d59f0f,#c4920f);--enlace:light-dark(#7f5a00,#f0c04a);--azul:light-dark(#b07f00,#e0ab24);--loma1:light-dark(#b98508,#a1770a);--loma2:var(--unam)}
+[data-panel=docencia]>.cielo,[data-tab=docencia] header{--sobre:#00284f;--sobre2:#00305f}
+[data-panel=personales],[data-tab=personales],.t-personales{--cielo:light-dark(#9c2a62,#8a2557);--enlace:light-dark(#9c2a62,#f49ac0);--azul:light-dark(#c03d7c,#e0709f);--loma1:light-dark(#b54a80,#a43e70);--sobre2:#fbdde9}
+[data-panel=contacto],[data-tab=contacto]{--cielo:light-dark(#4a2a86,#43277a);--enlace:light-dark(#4a2a86,#c5b0f0);--azul:light-dark(#6a45b0,#a98be0);--loma1:light-dark(#6b4bab,#6344a0);--loma2:#a58bd6;--sobre2:#e4dbf6}
+[data-panel=formacion],[data-tab=formacion],.t-formacion{--cielo:light-dark(#2e6b12,#285d10);--enlace:light-dark(#2e6b12,#93d35f);--azul:light-dark(#4b9114,#6bbb2b);--sobre2:#dff0d3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*,::before,::after{box-sizing:border-box}*{min-width:0}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 19px/1.55 "STIX Two Text","Times New Roman",serif;font-optical-sizing:auto;hanging-punctuation:first}
+h1,h2,h3,h4,h5,p{margin:0}
+a{color:var(--enlace);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--enlace);outline-offset:4px}
+.curva:focus-visible{outline-offset:-2px}
+.hoja{max-width:1200px;margin:auto;padding-inline:clamp(20px,4.5vw,56px)}
+.sans,nav,.cuando,.eje,figcaption,table,footer,.leyenda{font-family:"Libre Franklin",Arial,sans-serif}
+
+header{position:sticky;top:0;z-index:2;background:var(--cielo)}
+.barra{display:flex;align-items:baseline;justify-content:space-between;gap:0 24px;border-bottom:1px solid color-mix(in srgb,var(--sobre) 30%,transparent)}
+.marca{font-size:21px;color:var(--sobre);text-decoration:none;white-space:nowrap;padding-block:12px}
+
+nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:15px}
+nav a{color:var(--sobre2);text-decoration:none;padding-block:18px 16px;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a:hover,nav a[aria-selected=true]{color:var(--sobre)}nav a[aria-selected=true]{border-color:var(--sobre)}
+nav a[href="#contacto"]{align-self:center;padding:5px 12px;margin:0;color:var(--sobre);border:1px solid color-mix(in srgb,var(--sobre) 60%,transparent)}nav a[href="#contacto"]:is(:hover,[aria-selected=true]){background:var(--sobre);color:var(--cielo);border-color:var(--sobre)}
+.en-inicio .marca{visibility:hidden}
+header a:focus-visible,.curva:focus-visible{outline-color:var(--sobre)}
+
+.panel[hidden]{display:none}
+/* Portada de cada pestaña: título a la izquierda y un dibujo apoyado en el borde de la página */
+.cubierta{position:relative;overflow:hidden;height:clamp(268px,22.2vw,430px);color:var(--sobre)}
+.cubierta .hoja{position:relative;padding-top:clamp(28px,3vw,52px)}
+.cubierta h2{max-width:11em;margin:0;text-wrap:balance}
+.cubierta svg{position:absolute;right:0;bottom:-1px;width:max(100%,900px);height:auto}
+.oro{fill:var(--oro)}.verde{fill:var(--verde)}.rosa{fill:var(--rosa)}.cian{fill:var(--cian)}.unam{fill:var(--unam)}.blanco{fill:#fff}.morado{fill:var(--morado)}.celula{fill:#f8cddd}.centro{fill:#dd7ba6}
+.p{fill:var(--papel)}.q{fill:var(--loma1)}.r{fill:var(--loma2)}.f{fill:var(--cielo)}
+.trazo,.campo{fill:none;stroke:var(--papel);stroke-width:2.5;stroke-linejoin:round}
+.ruta{fill:none;stroke:var(--loma1);stroke-width:1.6}.encendida{stroke:var(--oro);stroke-width:2}
+.vidrio{fill:rgb(255 255 255/.24)}.liquido{fill:rgb(255 255 255/.34)}
+.campo{fill:rgb(255 255 255/.05);stroke:#fff;stroke-width:1.8}
+.brazo{stroke-linecap:round;stroke-linejoin:round;fill:none}.p.brazo{stroke:var(--papel)}.q.brazo{stroke:var(--loma1)}.r.brazo{stroke:var(--loma2)}.unam.brazo{stroke:#003d79}.blanco-l{stroke:#fff}
+.cuerpo{position:relative;padding-top:clamp(40px,5vw,72px)}
+/* Los estudios llevan el color de su tema: rosa medicina, azul física */
+.t-medicina{--cielo:light-dark(#9c2a62,#8a2557);--loma1:light-dark(#b54a80,#a43e70);--azul:light-dark(#c03d7c,#e0709f);--enlace:light-dark(#9c2a62,#f49ac0)}.t-fisica{--cielo:light-dark(#00638f,#005a82);--azul:light-dark(#0083b8,#3bb4e2);--enlace:light-dark(#00638f,#7fd0f0)}
+/* Portada: cielo azul y la curva recortada en el color del papel, que sigue hacia la página */
+.cielo{background:var(--cielo)}
+.portada{position:relative;z-index:1;padding-top:clamp(40px,7vh,88px);color:var(--sobre)}
+h1{font-size:clamp(50px,7.4vw,100px);font-weight:400;line-height:1.02;letter-spacing:-.022em;text-wrap:balance}
+.portada p{max-width:min(25em,50vw - 40px);margin-top:clamp(20px,2.4vw,32px);font-size:clamp(20px,1.6vw,22px);line-height:1.45;text-wrap:pretty}
+.portada p+p{margin-top:16px;color:var(--sobre2);font-size:18px}.portada p a{color:var(--sobre)}
+
+figure{margin:clamp(-210px,-13.5vw,-110px) 0 0}
+.curva{position:relative;height:clamp(380px,37vw,540px);touch-action:pan-y}
+.curva svg{display:block;width:100%;height:100%}
+.curva path{fill:var(--papel)}.curva .loma1{fill:var(--loma1)}.curva .loma2{fill:var(--oro)}
+.leyenda{position:absolute;font-size:15px;line-height:1.35;pointer-events:none}
+.curva .leyenda{color:var(--sobre)}
+#pico{left:calc(689/1214*100% + 16px);top:-2px}
+.leyenda b{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+#cursor{position:absolute;inset-block:0;width:1px;background:#8fb6e2;pointer-events:none}
+#cursor[hidden],#lectura[hidden]{display:none}
+#lectura{padding:0 2px;white-space:nowrap}
+.eje,figcaption{background:var(--papel)}
+.eje{position:relative;height:34px;font-size:14px;color:var(--gris);font-variant-numeric:tabular-nums}
+.eje span{position:absolute;top:8px;padding-left:7px;border-left:1px solid var(--raya)}
+figcaption{max-width:none!important;padding-inline:max(clamp(20px,4.5vw,56px),(100% - 1200px)/2 + clamp(20px,4.5vw,56px))!important;font-size:15px;line-height:1.5;color:var(--gris);padding-top:10px}
+figcaption p{max-width:62ch}
+
+
+/* Inicio: "Ahora" es un índice a todo el ancho; los destacados llevan ilustración */
+.bloque{margin-top:clamp(64px,8vw,112px)!important}
+.bloque h2{margin-bottom:clamp(20px,2.4vw,32px)}
+.bloque ul{list-style:none;margin:0;padding:0}
+.bloque a{color:inherit;text-decoration:none}
+.bloque b{font-weight:400;transition:color .15s}
+.bloque a:hover b{color:var(--enlace)}
+.bloque a>span:not(.junto){color:var(--gris)}
+.ahora li{border-top:1px solid var(--raya)}.ahora li:last-child{border-bottom:1px solid var(--raya)}
+.ahora a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;align-items:baseline;padding-block:18px}
+.ahora a{position:relative;padding-left:64px}.ahora .ic{--ic:44px;position:absolute;left:0;top:calc(50% - 22px)}.ahora b{font-size:clamp(23px,2.3vw,30px);line-height:1.25;letter-spacing:-.008em}
+/* Lo que se puede contratar, con la entrada que lo respalda */
+.servicios .entradilla{max-width:40em;margin-bottom:clamp(32px,3.6vw,48px);text-wrap:pretty}.servicios p a{color:var(--enlace);text-decoration:underline;text-decoration-thickness:1px}
+.servicios ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.servicios li{--ic:56px;position:relative}.servicios h3{font-size:clamp(23px,2.1vw,27px);line-height:1.25;margin:18px 0 6px;padding:0}
+.servicios li p+p{margin-top:8px}.cuerpo .servicios h3{padding:0}.cuerpo .servicios li p+p{margin-top:20px}
+.boton,.servicios p a.boton{display:inline-block;padding:11px 20px;font:500 16px/1.4 "Libre Franklin",Arial,sans-serif;background:var(--enlace);color:var(--papel);text-decoration:none}.boton:hover{background:color-mix(in srgb,var(--enlace) 86%,var(--tinta))}
+.llamada{margin-top:clamp(28px,4vw,48px);font-size:clamp(22px,1.9vw,25px)}.llamada .boton{margin-left:16px}@media(min-width:821px){.llamada{padding-left:270px}}
+.destacados ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,64px) 40px}
+.destacados a{display:block}
+.destacados b{display:block;font-size:clamp(23px,2.1vw,27px);line-height:1.25;letter-spacing:-.006em;margin-top:18px}
+.destacados span{display:block;max-width:30em;margin-top:4px;text-wrap:pretty}
+.destacados svg{display:block;width:100%;height:auto;background:var(--cielo);font:500 17px "Libre Franklin",Arial,sans-serif}
+.destacados .a,.destacados text{fill:#fff}.destacados .b{fill:var(--b)}.destacados .c{fill:var(--loma1)}
+.destacados .raya{stroke:var(--cielo);stroke-width:2.5}.destacados .aro{fill:none;stroke:var(--b);stroke-width:2}
+.d-covid{--cielo:light-dark(#00638f,#005a82);--loma1:light-dark(#2a86b0,#24799f);--b:var(--oro)}.d-iimas{--b:#eb9dbd}.d-cemex{--b:var(--oro)}.d-prepa7{--b:var(--unam)}.d-mundial{--cielo:light-dark(#2e6b12,#285d10)}.d-app-histologia{--b:#f3b3cc}.d-app-histologia .campo-visor{fill:#fbe3ec}.d-app-histologia .f{fill:var(--morado)}.d-app-histologia ellipse.b{fill:#c9588c}
+.d-mundial .b{fill:#b6dd97}.d-mundial .a{fill:var(--oro)}
+
+h2{font-size:clamp(34px,4.4vw,56px);font-weight:400;line-height:1.05;letter-spacing:-.02em;margin-bottom:clamp(30px,4vw,52px)}
+h3{font-size:clamp(29px,3vw,38px);font-weight:400;line-height:1.15;letter-spacing:-.014em;margin-bottom:28px;padding-right:110px}
+.linea+h3{margin-top:clamp(36px,5vw,64px)}
+.todas{position:absolute;z-index:1;right:clamp(20px,4.5vw,56px);top:clamp(32px,4.6vw,64px);font:15px "Libre Franklin",Arial,sans-serif;color:var(--enlace);background:none;border:0;padding:12px 0;cursor:pointer;white-space:nowrap}
+.todas:hover{text-decoration:underline;text-underline-offset:.2em}
+
+/* Línea de tiempo: fecha, línea, entrada. Punto relleno: sigue vigente */
+.linea{--fecha:170px;--eje:100px;--ic:52px;list-style:none;margin:0;padding:0}
+.linea>li{position:relative;display:grid;grid-template-columns:var(--fecha) minmax(0,1fr);column-gap:var(--eje);padding-bottom:44px;scroll-margin-top:90px}
+.linea>li::before{content:"";position:absolute;left:calc(var(--fecha) + var(--eje)/2 - .5px);top:0;bottom:0;width:1px;background:var(--raya)}
+.linea>li:first-child::before{top:20px}.linea>li:last-child::before{display:none}
+/* Cada entrada lleva su icono sobre la línea, en un círculo como el campo de un microscopio. Aro: sigue vigente */
+.ic{display:block;width:var(--ic);height:var(--ic);border-radius:50%;background:var(--cielo);font:700 14px "Libre Franklin",Arial,sans-serif}
+.linea .ic{position:absolute;left:calc(var(--fecha) + (var(--eje) - var(--ic))/2);top:-8px;box-shadow:0 0 0 6px var(--papel)}
+.linea>.actual>.ic{box-shadow:0 0 0 3px var(--papel),0 0 0 5px var(--azul),0 0 0 10px var(--papel)}
+.ic .a{fill:var(--sobre)}.ic .b{fill:var(--acento,#f0b92e)}.ic .f{fill:var(--cielo)}
+.l,.lb,.lf,.lrosa,.lverde{fill:none;stroke:var(--sobre);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lb{stroke:var(--acento,#f0b92e)}.lf{stroke:var(--cielo);stroke-width:1.8}.lrosa{stroke:#f3a3c4}.lverde{stroke:#a5dc7b}
+.t-medicina{--acento:#fbc3d8}.t-docencia .ic,[data-panel=docencia] .linea>li:not(.t-medicina) .ic{--sobre:#00284f;--acento:#fff}
+.linea>li>details{grid-column:2}
+@media(min-width:821px){.cuerpo h3{padding-left:270px}}.suelta>li::before{display:none}
+.cuando{font-size:15px;line-height:1.45;color:var(--gris);padding-top:4px;text-align:right;font-variant-numeric:tabular-nums}
+.junto{white-space:nowrap}
+h4{font-size:clamp(22px,1.9vw,25px);font-weight:500;line-height:1.25;letter-spacing:-.005em;text-wrap:balance}
+summary,.fija{display:block;position:relative;padding-right:48px;max-width:44em}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:6px;top:14px;width:15px;height:1.5px;background:var(--enlace);transition:transform .2s}
+summary::after{transform:rotate(90deg)}
+[open]>summary::after{transform:none}
+summary:hover h4{color:var(--enlace)}
+.donde,.resumen{display:block}.donde{color:var(--gris)}.resumen{margin-top:4px}
+.detalle{padding:18px 48px 10px 0;max-width:44em;text-wrap:pretty}
+.detalle>*+*{margin-top:14px}
+.detalle ul{margin-bottom:0;padding-left:1.1em}.detalle li+li{margin-top:6px}.detalle li::marker{color:var(--gris)}
+h5{font-size:inherit;font-weight:600}h5+ul{margin-top:6px}
+.usa{color:var(--gris)}
+dl{margin:0}dd{margin:0}
+.detalle dl>div+div{margin-top:12px}dt{font-weight:600}
+.lista>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 40px;align-items:baseline;padding-block:24px;border-top:1px solid var(--raya)}.lista>div:first-child{border-top:0;padding-top:0}
+.lista dt{font-size:clamp(23px,2.1vw,28px);font-weight:400;line-height:1.25;letter-spacing:-.008em}
+.lista dd{max-width:36em;text-wrap:pretty}.ejemplos{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
+details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
+details[open]::details-content{height:auto}
+:root{interpolate-size:allow-keywords}
+
+table{border-collapse:collapse;width:100%;max-width:36em;font-size:15px;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--gris);padding-bottom:10px;line-height:1.5}
+td,th{padding:7px 0;border-top:1px solid var(--raya);font-weight:400;text-align:left}
+td:nth-child(2){text-align:right;width:4.5em}.barrita{width:58%;padding-left:16px}.barrita i{display:block;height:14px;background:var(--azul)}
+
+footer{margin-top:clamp(72px,9vw,120px)!important;padding-bottom:28px}
+.contacto{font:400 clamp(22px,2.4vw,30px)/1.4 "STIX Two Text","Times New Roman",serif;padding-block:32px;border-top:1px solid var(--raya);text-wrap:pretty}
+.contacto a{overflow-wrap:anywhere}
+.pie{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;align-items:center;color:var(--gris);font-size:14px}
+.pie button{font:inherit;color:inherit;background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+
+@media screen and (max-width:1200px){.linea>li{scroll-margin-top:132px}.barra{display:block}.marca{display:block;padding-bottom:0}.en-inicio .marca{display:none}}
+@media screen and (max-width:820px){
+ body{font-size:18px}header{position:static}
+ nav{gap:0 22px}nav a{padding-block:12px 10px}
+ .portada p{max-width:none}figure{margin-top:36px}.curva{height:260px}
+ .leyenda{font-size:14px}
+ .ahora a,.destacados ul{grid-template-columns:minmax(0,1fr)}.ahora a{padding-block:14px}.cubierta{height:312px}.destacados svg{font-size:24px}
+ .linea{--fecha:0px;--eje:42px;--ic:42px}
+ .linea>li{display:block;padding-left:60px;padding-bottom:34px}.linea .ic{top:0}
+ .servicios ul{grid-template-columns:minmax(0,1fr)}.servicios li{padding-left:74px}.servicios .ic{position:absolute;left:0;top:0}.servicios h3{margin-top:0}
+ .cuando{text-align:left;padding:0 0 2px}
+ summary,.fija{padding-right:36px}.detalle{padding-right:0}
+ .lista>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,::details-content{transition:none!important}}
+@media print{
+ @page{margin:15mm}
+ :root{color-scheme:light!important}body{font-size:9.5pt;line-height:1.35}
+ nav,.marca,figure,.bloque,table,.cubierta svg,.todas,.pie,summary::before,summary::after{display:none!important}
+ header{display:none}.hoja{padding:0;max-width:none}
+ .panel,.panel[hidden]{display:block!important;padding-top:10pt}.cubierta{height:auto;color:inherit}.cubierta .hoja,.cuerpo{padding:0}.cubierta h2{max-width:none;margin-bottom:6pt}h3{padding-right:0}.lista dt{font-size:10pt;font-weight:600}
+ .cielo{background:none}.portada{padding:0;color:inherit}.portada p+p{color:inherit}.portada p{max-width:none}h1{font-size:24pt}.portada p,.portada p+p{font-size:10.5pt;margin-top:4pt}
+ h2{font-size:14pt;margin:0 0 6pt;break-after:avoid}h3,.linea+h3{font-size:11.5pt;margin:4pt 0 5pt;break-after:avoid}.cuerpo h3{padding-left:98pt}h4{font-size:10.5pt}
+ .linea{--fecha:80pt;--eje:18pt}
+ .linea>li{padding-bottom:7pt;break-inside:avoid}.ic,.linea>li::before{display:none}
+ .cuando{font-size:8.5pt;padding-top:1pt}.detalle{padding:3pt 0 0}.detalle>*+*{margin-top:3pt}.detalle li+li{margin-top:1pt}
+ summary,.fija,.detalle{max-width:none;padding-right:0}.lista>div{padding-block:4pt;grid-template-columns:minmax(0,3fr) minmax(0,9fr)}.lista dd{max-width:none}
+ .detalle dl>div+div{margin-top:3pt}
+ /* Impresa es un currículum: sin contexto ni ligas internas, y los cursos solo con su nombre */
+ #p-contacto,.llamada,.copia,h3:has(+ol>.copia){display:none!important}
+ .detalle:has(ul)>p:not(.usa),.detalle p:has(>a),.ejemplos,li[id^=curso] .detalle,li[id^=curso] .resumen,.detalle h5,li:has(.detalle ul) .resumen{display:none}#medicina ul,#medicina+li dl{columns:2}
+ footer{margin-top:8pt!important}.contacto{font-size:10.5pt;padding:6pt 0}
+}
+</style>
+</head>
+<body>
+<header><div class="hoja"><div class="barra">
+ <a class="marca" href="#inicio">Omar García</a>
+ <nav aria-label="Secciones"><a href="#inicio">Inicio</a>{{PESTANAS}}</nav>
+</div></div></header>
+
+<main>
+<section class="panel" id="p-inicio" data-panel="inicio">
+ <div class="cielo">
+ <div class="portada hoja">
+  <h1>Omar García</h1>
+  <p>Estudio Medicina en la UNAM y Física en la UAM. Trabajo con datos, modelos matemáticos e inteligencia artificial en salud, logística y enseñanza de ciencias.</p>
+  <p>Vivo en la Ciudad de México. Tomo proyectos como freelance y trabajo de medio tiempo. <a href="#contacto">Escríbeme</a>.</p>
+ </div>
+<figure>
+ <div class="curva" id="curva" tabindex="0" role="slider" aria-label="Casos por día. Usa las flechas para recorrer las fechas" aria-valuemin="0" aria-valuemax="1214" aria-valuenow="689" aria-valuetext="62,299 casos, 15 de enero de 2022">
+  <svg viewBox="0 0 1214 1000" preserveAspectRatio="none" role="img" aria-label="Curva de casos diarios de COVID-19 en México. Seis picos: julio de 2020, 7,275 casos; diciembre de 2020, 11,088; enero de 2021, 16,010; agosto de 2021, 19,305; enero de 2022, 62,299; julio de 2022, 30,824."><path class="loma1" d="{{CURVA_TRIMESTRE}}"/><path class="loma2" d="{{CURVA_MES}}"/><path d="{{CURVA}}"/></svg>
+  <p class="leyenda" id="pico"><b>62,299 casos</b>15 de enero de 2022</p>
+  <div id="cursor" hidden></div><p class="leyenda" id="lectura" hidden></p>
+ </div>
+ <div class="eje" aria-hidden="true"><span style="left:25.54%">2021</span><span style="left:55.6%">2022</span><span style="left:85.67%">2023</span></div>
+ <figcaption class="hoja"><p>Casos confirmados de COVID-19 por día en México, de febrero de 2020 a junio de 2023, en promedio de siete días; al fondo, los promedios de períodos más largos. Es la serie que analicé en mi <a href="#covid">Proyecto Terminal</a>, con datos de la Dirección General de Epidemiología.</p></figcaption>
+</figure>
+ </div>
+<div class="bloque ahora hoja"><h2>Ahora</h2><ul>{{AHORA}}</ul></div>
+<div class="bloque servicios hoja"><h2>Trabajo por proyecto</h2>
+<p class="entradilla">Uso inteligencia artificial para avanzar más rápido, y compruebo cada resultado antes de entregarlo. <a href="#contacto">Cuéntame qué necesitas</a>.</p>
+<ul>{{SERVICIOS}}</ul></div>
+<div class="bloque destacados hoja"><h2>Trabajos destacados</h2><ul>{{DESTACADOS}}</ul></div>
+</section>
+
+{{PANELES}}
+</main>
+
+<footer class="hoja">
+ <p class="contacto">Escríbeme a <a href="mailto:omargahfis@gmail.com">omargahfis@gmail.com</a>. También estoy en <a href="https://www.linkedin.com/in/omargah">LinkedIn</a> y en <a href="https://github.com/omargah">GitHub</a>.</p>
+ <div class="pie"><span>Omar García. Diciembre de 2026</span><button id="imprimir" hidden>Imprimir como currículum</button></div>
+</footer>
+
+<script>
+{
+// Al pasar el cursor por la curva se lee el dato de cada día
+const casos={{CASOS}};
+const $=id=>document.getElementById(id),curva=$('curva'),cursor=$('cursor'),lectura=$('lectura'),pico=$('pico');
+const fecha=new Intl.DateTimeFormat('es-MX',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),numero=new Intl.NumberFormat('es-MX');
+const maximo=Math.max(...casos);let dia=689;
+const mostrar=d=>{
+ dia=Math.max(0,Math.min(casos.length-1,Math.round(d)));
+ const ancho=curva.clientWidth,x=dia/(casos.length-1)*ancho,n=document.createElement('b'),f=fecha.format(Date.UTC(2020,1,26+dia));
+ n.textContent=numero.format(casos[dia])+(casos[dia]===1?' caso':' casos');
+ cursor.hidden=lectura.hidden=false;pico.style.visibility='hidden';cursor.style.left=x+'px';
+ lectura.replaceChildren(n,f);
+ // La lectura va encima de la curva; en el pico más alto no cabe y pasa al lado
+ const w=lectura.offsetWidth,altura=v=>curva.clientHeight*(1-v/maximo),dentro=l=>Math.min(Math.max(l,4),ancho-w-4),y=altura(casos[dia]);
+ const libre=l=>altura(Math.max(...casos.slice(Math.floor(l/ancho*casos.length),Math.ceil((l+w)/ancho*casos.length))))-lectura.offsetHeight-6;
+ let l=dentro(x-w/2),t=libre(l);
+ if(t<0){l=dentro(dia<689?x-w-14:x+14);t=Math.max(0,Math.min(y,libre(l)))}
+ cursor.style.top=y+'px';lectura.style.left=l+'px';lectura.style.top=t+'px';
+ curva.setAttribute('aria-valuenow',dia);curva.setAttribute('aria-valuetext',n.textContent+', '+f);
+};
+const salir=()=>{cursor.hidden=lectura.hidden=true;pico.style.visibility=''};
+curva.addEventListener('pointermove',ev=>{const r=curva.getBoundingClientRect();mostrar((ev.clientX-r.left)/r.width*(casos.length-1))});
+for(const t of['pointerleave','pointercancel','blur'])curva.addEventListener(t,salir);
+curva.addEventListener('keydown',ev=>{
+ const paso={ArrowRight:7,ArrowUp:7,ArrowLeft:-7,ArrowDown:-7,PageUp:30,PageDown:-30}[ev.key];
+ if(paso)mostrar(dia+paso);else if(ev.key==='Home')mostrar(0);else if(ev.key==='End')mostrar(casos.length-1);else return;
+ ev.preventDefault();
+});
+
+// Pestañas. Sin JavaScript se ven todas las secciones, una tras otra
+const barra=document.querySelector('nav'),tabs=[...barra.children],paneles=[...document.querySelectorAll('[data-panel]')];
+barra.setAttribute('role','tablist');
+tabs.forEach((t,i)=>{
+ const p=paneles[i];
+ t.id='t-'+p.dataset.panel;t.setAttribute('role','tab');t.setAttribute('aria-controls',p.id);
+ p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',t.id);
+});
+// Abre la pestaña de la dirección (#experiencia) o la de una entrada (#covid)
+const ir=(id,subir)=>{
+ const entrada=document.querySelector('li#'+CSS.escape(id||'inicio')),n=Math.max(0,entrada?paneles.findIndex(p=>p.contains(entrada)):paneles.findIndex(p=>p.dataset.panel===id));
+ paneles.forEach((p,i)=>p.hidden=i!==n);
+ tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===n);t.tabIndex=i===n?0:-1});
+ document.body.classList.toggle('en-inicio',n===0);document.body.dataset.tab=paneles[n].dataset.panel;
+ if(entrada){const d=entrada.querySelector('details');if(d)d.open=true;entrada.scrollIntoView({block:'start'})}
+ else if(subir)scrollTo(0,0);
+};
+const abrir=id=>{try{history.pushState(null,'','#'+id)}catch{}ir(id,true)};
+document.addEventListener('click',ev=>{
+ const a=ev.target.closest('a[href^="#"]');
+ if(!a||ev.metaKey||ev.ctrlKey||ev.shiftKey)return;
+ ev.preventDefault();const id=a.hash.slice(1);abrir(id);
+ if(a.closest('.bloque,.detalle,.lista,figcaption'))document.getElementById(id)?.querySelector('summary')?.focus({preventScroll:true});
+});
+barra.addEventListener('keydown',ev=>{
+ const i=tabs.indexOf(document.activeElement),n=tabs.length,j={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[ev.key];
+ if(j===undefined){if(ev.key===' '){ev.preventDefault();tabs[i].click()}return}
+ ev.preventDefault();tabs[j].click();tabs[j].focus();
+});
+addEventListener('popstate',()=>ir(location.hash.slice(1),true));
+
+for(const b of document.querySelectorAll('.todas')){
+ const ds=[...b.closest('.panel').querySelectorAll('details')],rotulo=()=>b.textContent=ds.every(d=>d.open)?'Cerrar todo':'Abrir todo';
+ b.hidden=false;b.onclick=()=>{const v=!ds.every(d=>d.open);ds.forEach(d=>d.open=v)};
+ ds.forEach(d=>d.addEventListener('toggle',rotulo));
+}
+// La primera entrada de cada pestaña empieza abierta
+paneles.forEach(p=>{const d=p.querySelector('details');if(d)d.open=true});
+ir(location.hash.slice(1));
+
+let cerradas=[];
+addEventListener('beforeprint',()=>{cerradas=[...document.querySelectorAll('details:not([open])')];cerradas.forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>cerradas.forEach(d=>d.open=false));
+const im=$('imprimir');if(self===top){im.hidden=false;im.onclick=()=>print()}
+}
+</script>
+</body>
+</html>
