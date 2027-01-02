@@ -25,6 +25,7 @@ def detalle(x):
     if x.get("puntos"):
         h += "<ul>" + "".join(f"<li>{e(p)}</li>" for p in x["puntos"]) + "</ul>"
     if x.get("grupos"):
+        h += f'<h5>{e(x["grupos_titulo"])}</h5>' if x.get("grupos_titulo") else ""
         h += "<dl>" + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in x["grupos"]) + "</dl>"
     if t := x.get("tabla"):
         # Junto a cada porcentaje va su barra, a escala del mayor
@@ -68,8 +69,10 @@ def panel(p):
     if sum(bool(detalle(x)) for g in grupos for x in g["entradas"]) > 1:
         h = '<button class="todas" hidden>Abrir todo</button>\n'
     h += "\n".join(map(grupo, grupos))
+    if p.get("intro"):
+        h = f'<p class="intro">{e(p["intro"])}</p>\n<div class="tras-intro">{h}</div>'
     if "lista" in p:
-        h += '<dl class="lista">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}{ejemplos(*c)}</dd></div>" for a, b, *c in p["lista"]) + "</dl>"
+        h += '<dl class="lista">' + "".join(map(area, p["lista"])) + "</dl>"
     if t := p.get("llamada"):
         h += f'<p class="llamada">{e(t[0])} <a class="boton" href="#{t[2]}">{e(t[1])}</a></p>'
     if p.get("contacto"):
@@ -80,6 +83,12 @@ def panel(p):
 def ejemplos(ligas=()):
     """Debajo de una habilidad, las entradas donde se ve en uso."""
     return f'<p class="ejemplos">{"".join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in ligas)}</p>' if ligas else ""
+
+
+def area(a):
+    """Un área de Habilidades: cada renglón es una habilidad y lo que sé hacer con ella."""
+    filas = "".join(f"<li><b>{e(t)}</b> <span>{e(d)}</span></li>" for t, d in a["sabe"])
+    return f'<div><dt>{e(a["area"])}</dt><dd><ul>{filas}</ul>{ejemplos(a.get("ejemplos", ()))}</dd></div>'
 
 
 def servicio(s):

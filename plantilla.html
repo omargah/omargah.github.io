@@ -57,7 +57,8 @@ header a:focus-visible,.curva:focus-visible{outline-color:var(--sobre)}
 .oro{fill:var(--oro)}.verde{fill:var(--verde)}.rosa{fill:var(--rosa)}.cian{fill:var(--cian)}.unam{fill:var(--unam)}.blanco{fill:#fff}.morado{fill:var(--morado)}.celula{fill:#f8cddd}.centro{fill:#dd7ba6}
 .p{fill:var(--papel)}.q{fill:var(--loma1)}.r{fill:var(--loma2)}.f{fill:var(--cielo)}
 .trazo,.campo{fill:none;stroke:var(--papel);stroke-width:2.5;stroke-linejoin:round}
-.ruta{fill:none;stroke:var(--loma1);stroke-width:1.6}.encendida{stroke:var(--oro);stroke-width:2}
+/* Cartas de Contacto */
+.crema{fill:#efe7f8}.sombra{fill:rgb(0 0 0/.22)}.renglon{fill:#8d7bb5}.orbita{fill:none;stroke:#fff;stroke-width:2}.matasellos{fill:none;stroke:#4a2a86;stroke-width:1.5;opacity:.6}.doblez{fill:none;stroke:#4a2a86;stroke-width:1.5;opacity:.35}
 .vidrio{fill:rgb(255 255 255/.24)}.liquido{fill:rgb(255 255 255/.34)}
 .campo{fill:rgb(255 255 255/.05);stroke:#fff;stroke-width:1.8}
 .brazo{stroke-linecap:round;stroke-linejoin:round;fill:none}.p.brazo{stroke:var(--papel)}.q.brazo{stroke:var(--loma1)}.r.brazo{stroke:var(--loma2)}.unam.brazo{stroke:#003d79}.blanco-l{stroke:#fff}
@@ -158,7 +159,11 @@ dl{margin:0}dd{margin:0}
 .detalle dl>div+div{margin-top:12px}dt{font-weight:600}
 .lista>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 40px;align-items:baseline;padding-block:24px;border-top:1px solid var(--raya)}.lista>div:first-child{border-top:0;padding-top:0}
 .lista dt{font-size:clamp(23px,2.1vw,28px);font-weight:400;line-height:1.25;letter-spacing:-.008em}
-.lista dd{max-width:36em;text-wrap:pretty}.ejemplos{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
+.lista dd{max-width:40em;margin:0;text-wrap:pretty}.lista ul{list-style:none;margin:0;padding:0}.lista li+li{margin-top:12px}.lista li b{display:block;font-weight:600}.lista li span{color:var(--gris)}
+@media(min-width:1000px){.cuerpo .lista>div{grid-template-columns:minmax(0,3fr) minmax(0,8fr)}.lista dd{max-width:none}.lista ul{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}.lista li+li{margin-top:0}.lista .ejemplos{margin-top:14px}}
+.tras-intro{position:relative}.tras-intro .todas{top:0;right:0}
+.intro{max-width:34em;margin-bottom:clamp(36px,5vw,60px);font-size:clamp(21px,1.8vw,24px);line-height:1.45;text-wrap:pretty}
+.ejemplos{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
 details::details-content{height:0;overflow:clip;transition:height .28s ease,content-visibility .28s allow-discrete}
 details[open]::details-content{height:auto}
 :root{interpolate-size:allow-keywords}
@@ -204,7 +209,7 @@ footer{margin-top:clamp(72px,9vw,120px)!important;padding-bottom:28px}
  .detalle dl>div+div{margin-top:3pt}
  /* Impresa es un currículum: sin contexto ni ligas internas, y los cursos solo con su nombre */
  #p-contacto,.llamada,.copia,h3:has(+ol>.copia){display:none!important}
- .detalle:has(ul)>p:not(.usa),.detalle p:has(>a),.ejemplos,li[id^=curso] .detalle,li[id^=curso] .resumen,.detalle h5,li:has(.detalle ul) .resumen{display:none}#medicina ul,#medicina+li dl{columns:2}
+ .detalle:has(ul)>p:not(.usa),.detalle p:has(>a),.ejemplos,li[id^=curso] .detalle,li[id^=curso] .resumen,.detalle h5,li:has(.detalle ul) .resumen{display:none}.cuerpo .lista>div{grid-template-columns:minmax(0,2fr) minmax(0,10fr)}.lista ul{display:block;columns:2;column-gap:16pt}.lista li{break-inside:avoid}.lista li+li{margin-top:1pt}.lista li b,.lista li span{display:inline}.intro{font-size:10pt;margin:0 0 6pt;max-width:none}
  footer{margin-top:8pt!important}.contacto{font-size:10.5pt;padding:6pt 0}
 }
 </style>
@@ -245,7 +250,7 @@ footer{margin-top:clamp(72px,9vw,120px)!important;padding-bottom:28px}
 
 <footer class="hoja">
  <p class="contacto">Escríbeme a <a href="mailto:omargahfis@gmail.com">omargahfis@gmail.com</a>. También estoy en <a href="https://www.linkedin.com/in/omargah">LinkedIn</a> y en <a href="https://github.com/omargah">GitHub</a>.</p>
- <div class="pie"><span>Omar García. Diciembre de 2026</span><button id="imprimir" hidden>Imprimir como currículum</button></div>
+ <div class="pie"><span>Omar García. Enero de 2027</span><button id="imprimir" hidden>Imprimir como currículum</button></div>
 </footer>
 
 <script>

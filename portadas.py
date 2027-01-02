@@ -20,31 +20,47 @@ def caja(clase, x, y, w, h):
     return f'<path class="{clase}" d="M{x:g} {y:g}h{w:g}v{h:g}h{-w:g}Z"/>'
 
 
-def puerto():
-    """Profesional: un tren de contenedores que llega a un puerto con grúa y barco."""
-    # detrás del tren, la red de rutas: también es una red neuronal, con un camino encendido
-    capas = [[(60 + 150 * c, 205 + (k - (n - 1) / 2) * 30) for k in range(n)] for c, n in enumerate((2, 3, 4, 3, 2, 1))]
-    camino = [1, 0, 2, 1, 0, 0]
-    h = "".join(f'<path class="ruta" d="M{x:g} {y:g}L{u:g} {v:g}"/>' for a, b in zip(capas, capas[1:]) for x, y in a for u, v in b)
-    h += '<path class="ruta encendida" d="M' + "L".join("{:g} {:g}".format(*capas[c][k]) for c, k in enumerate(camino)) + '"/>'
-    h += "".join(f'<circle class="{"oro" if k == camino[c] else "r"}" cx="{x:g}" cy="{y:g}" r="5.5"/>' for c, capa in enumerate(capas) for k, (x, y) in enumerate(capa))
-    for i in range(5):  # tren
-        x = -70 + i * 160
-        for k, clase in ((2, ("oro", "p", "verde", "r", "oro")[i]), (77, ("p", "rosa", "oro", "p", "cian")[i])):
-            h += caja(clase, x + k, 258, 71, 39) + "".join(caja("f", x + k + j, 264, 2, 27) for j in (12, 24, 36, 48, 60))
-        h += caja("p", x, 299, 150, 6)
-        h += caja("p", x + 140, 298, 32, 5) + "".join(f'<circle class="p" cx="{x + k}" cy="311" r="9"/>' for k in (24, 48, 102, 126))
-    alturas = [1, 2, 4, 5, 6, 5, 4, 2, 1]  # la forma de una distribución normal
-    for c, n in enumerate(alturas):  # contenedores
-        # los blancos forman una cruz
-        cruz = lambda k: c == 4 or c in (3, 5) and k in (2, 3)
-        h += "".join(caja("blanco" if cruz(k) else ("oro", "rosa", "r", "verde", "cian")[(c * 3 + k * 2) % 5], 948 + c * 42, 238 - k * 20, 39, 17) for k in range(n))
-    h += '<path class="p" d="M912 258H1328V122h-10v-10h66v10h-8V246h54L1402 320H938Z"/>'
-    h += "".join(caja("f", 1336, y, 32, 7) for y in (134, 156, 178)) + caja("f", 930, 274, 484, 3)
-    # grúa: patas, pluma y tirantes
-    h += caja("p", 838, 74, 8, 246) + caja("p", 896, 74, 8, 246) + caja("p", 838, 186, 66, 6) + caja("p", 806, 70, 330, 9)
-    h += '<path class="trazo" d="M871 74V22L1120 72M871 22L1000 72M871 22L812 72M842 190L900 78"/>'
-    return h + '<path class="trazo" d="M1050 78V112"/>' + caja("p", 1030, 112, 40, 17)
+def ciudad():
+    """Profesional: la Ciudad de México al anochecer, con los volcanes al fondo y ventanas encendidas."""
+    a = azar(31)
+    # Iztaccíhuatl y Popocatépetl, con su nieve
+    h = '<path class="q" d="M420 320L600 262 700 232 760 196 800 188 838 160 872 170 912 142 958 150 1000 178 1040 190 1100 176 1180 104 1216 78 1244 76 1280 108 1372 190 1440 226V320Z"/>'
+    h += '<path class="r" d="M819 174L838 160 872 170 912 142 958 150 978 163 960 160 944 168 926 157 908 165 888 176 868 176 846 170Z"/><path class="r" d="M1184 101L1216 78 1244 76 1280 108 1264 103 1252 112 1238 99 1222 110 1208 98Z"/>'
+
+    def ventanas(x, y, w, alto, paso=(13, 16), prob=.3, clase="f"):
+        """Renglones de ventanas; algunas quedan encendidas."""
+        nx, ny = int((w - 8) // paso[0]), int((alto - 8) // paso[1])
+        x0 = x + (w - nx * paso[0] + paso[0] - 7) / 2
+        return "".join(caja("oro" if next(a) < prob else clase, round(x0 + i * paso[0], 1), y + 10 + j * paso[1], 7, 9) for j in range(ny) for i in range(nx))
+
+    # segunda fila de edificios
+    x = -12
+    while x < 1440:
+        w, sube = 40 + 34 * next(a), max(0, min(1, (x - 500) / 420))
+        alto = round(50 + 34 * next(a) + sube * (40 + 56 * next(a)))
+        h += caja("r", round(x), 320 - alto, round(w), alto) + ventanas(round(x), 320 - alto, round(w), alto, prob=.1, clase="q")
+        x += w + 5 * next(a)
+    # primera fila: edificios sencillos, y huecos para los conocidos
+    for x, w, alto in ((-8, 74, 44), (72, 52, 66), (130, 88, 38), (224, 46, 74), (276, 92, 50), (374, 58, 82), (438, 80, 54), (524, 54, 88), (584, 84, 66),
+                       (760, 62, 118), (930, 58, 142), (1040, 74, 96), (1214, 66, 128), (1388, 60, 112)):
+        y = 320 - alto
+        h += caja("p", x, y, w, alto) + ventanas(x, y, w, alto)
+        if alto > 110:
+            h += caja("p", x + w * .2, y - 9, w * .36, 10)
+    # Monumento a la Revolución
+    h += '<path class="p" d="M676 320V232h74V320h-20v-44a17 17 0 0 0 -34 0v44Z"/><path class="oro" d="M686 232a27 30 0 0 1 54 0Z"/>' + caja("p", 709, 192, 8, 12) + caja("p", 672, 228, 82, 6)
+    # Torre Latinoamericana
+    h += caja("p", 836, 176, 80, 144) + caja("p", 848, 96, 56, 84) + caja("p", 858, 74, 36, 24) + '<path class="p" d="M866 74h20l-7 -18h-6ZM874 58h4L876.600 4h-1.200Z"/>'
+    h += ventanas(836, 180, 80, 140) + ventanas(848, 98, 56, 78) + ventanas(858, 72, 36, 26, prob=1)
+    # Ángel de la Independencia
+    h += caja("p", 1008, 128, 9, 192) + caja("p", 1001, 300, 23, 20) + caja("p", 1004, 122, 17, 7)
+    h += '<path class="oro" d="M1010 122l1 -16h4l1 16ZM1011.500 110q-14 -3 -17 -17q13 2 18 11ZM1014.500 110q14 -3 17 -17q-13 2 -18 11Z"/><circle class="oro" cx="1013" cy="101" r="3.600"/>'
+    # Torre Reforma, con su corte inclinado, y Torre Mayor, de frente curvo
+    h += '<path class="p" d="M1122 320V98L1204 46V320Z"/>' + "".join(f'<path class="f" d="M1130 {y}L1196 {y - 26}v5L1130 {y + 5}Z"/>' for y in range(124, 318, 24))
+    h += '<path class="p" d="M1288 320V92q44 -46 88 0V320Z"/>'
+    # en la Torre Mayor, las ventanas encendidas dibujan una cruz
+    h += "".join(caja("oro" if (i in (2, 3) and 2 <= j <= 7) or 4 <= j <= 5 and 1 <= i <= 4 else "f", 1295 + i * 13, 98 + j * 16, 7, 9) for j in range(14) for i in range(6))
+    return h
 
 
 def dipolo():
@@ -162,32 +178,51 @@ def vacunas():
     return h + g + '<path class="oro" d="M0 8q7 10 0 15 -7 -5 0 -15Z"/></g>'
 
 
-def neuronas():
-    """Contacto: neuronas que se tocan. El punto de contacto entre dos es una sinapsis."""
-    a, h, cuerpos = azar(41), "", ""
+def cartas():
+    """Contacto: un montón de cartas, con sellos de lo que hay en el resto de la página."""
+    # el motivo de cada sello, dibujado en un cuadro de 34 x 40 con centro en 0, 0
+    corazon = '<path class="blanco" d="M0 11C-15 1 -12 -11 -5.500 -11Q-1 -11 0 -6Q1 -11 5.500 -11C12 -11 15 1 0 11Z"/>'
+    celula = '<circle class="blanco" r="12"/><circle class="morado" cx="2" cy="-1" r="5"/>'
+    atomo = "".join(f'<ellipse class="orbita" rx="13" ry="5" transform="rotate({g})"/>' for g in (0, 60, 120)) + '<circle class="blanco" r="2.600"/>'
+    curva = '<path class="blanco" d="M-14 13Q-6 12 -3 -4T2 -4Q5 12 14 13Z"/>'
+    molecula = '<path class="orbita" d="M0 -11L9.500 -5.500V5.500L0 11L-9.500 5.500V-5.500Z"/>' + "".join(f'<circle class="blanco" cx="{x}" cy="{y}" r="3.200"/>' for x, y in ((0, -11), (9.5, 5.5), (-9.5, 5.5)))
+    libro = '<path class="blanco" d="M-1 -8Q-7 -12 -13 -9V9Q-7 6 -1 10ZM1 -8Q7 -12 13 -9V9Q7 6 1 10Z"/>'
 
-    def rama(clase, x, y, g, largo, grueso, n):
-        u, v = x + largo * cos(g), y - largo * sin(g)
-        s = f'<path class="{clase} brazo" d="M{x:.0f} {y:.0f}Q{(x + u) / 2 + 9 * (next(a) - .5):.0f} {(y + v) / 2 + 9 * (next(a) - .5):.0f} {u:.0f} {v:.0f}" stroke-width="{grueso:.1f}"/>'
-        if n == 0:
-            return s + f'<circle class="{clase}" cx="{u:.0f}" cy="{v:.0f}" r="{grueso * 1.1:.1f}"/>'
-        return s + "".join(rama(clase, u, v, g + lado * (.32 + .28 * next(a)), largo * (.66 + .14 * next(a)), grueso * .66, n - 1) for lado in (-1, 1))
+    def carta(x, y, w, giro, papel, sello, motivo):
+        """El frente: orilla de correo aéreo, dirección, sello y matasellos."""
+        alto, orilla, n = round(w * .6), 9, int(w // 22)
+        paso = w / n
+        g = f'<g transform="translate({x} {y}) rotate({giro}) translate({-w / 2:g} 0)">' + caja("sombra", 5, 5, w, alto) + caja(papel, 0, 0, w, alto)
+        for k in range(n):
+            g += f'<path class="{("rosa", "unam")[k % 2]}" d="M{k * paso + 4:.1f} 0h{paso * .55:.1f}l-4 {orilla}h{-paso * .55:.1f}Z"/>'
+        m = int((alto - 20) // 22)
+        for k in range(m):
+            for lado in (0, w - orilla):
+                g += f'<path class="{("unam", "rosa")[k % 2]}" d="M{lado:g} {18 + k * 22}l{orilla} -4v12l{-orilla} 4Z"/>'
+        g += "".join(caja("renglon", w * .2, alto * .5 + 17 * k, w * largo, 4) for k, largo in enumerate((.4, .32, .22)))
+        sx, sy = w - 44, 46
+        g += caja("blanco", sx - 21, sy - 25, 42, 50) + "".join(f'<circle class="{papel}" cx="{sx + i:g}" cy="{sy + j:g}" r="2"/>' for i, j in [(i, j) for i in (-21, 21) for j in range(-21, 25, 7)] + [(i, j) for j in (-25, 25) for i in range(-17, 21, 7)])
+        g += caja(sello, sx - 17, sy - 21, 34, 42) + f'<g transform="translate({sx:g} {sy})">{motivo}</g>'
+        cx = sx - 46
+        g += f'<circle class="matasellos" cx="{cx:g}" cy="{sy + 2}" r="19"/><circle class="matasellos" cx="{cx:g}" cy="{sy + 2}" r="12"/>'
+        for k in range(4):  # las ondas del matasellos
+            onda = "L".join(f"{cx - 22 - t:.1f} {sy - 10 + k * 8 + 2.4 * sin(t / 5):.1f}" for t in range(0, 52, 2))
+            g += f'<path class="matasellos" d="M{onda}"/>'
+        return g + "</g>"
 
-    for clase, lista in (("q", ((250, 292, 15, 34), (560, 268, 18, 44), (875, 232, 22, 58), (1210, 214, 24, 62))),
-                         ("p", ((90, 306, 17, 30), (400, 300, 20, 38), (715, 274, 25, 52), (1045, 250, 31, 66), (1375, 240, 33, 66)))):
-        previo = None
-        for x, y, r, largo in lista:
-            for k in range(6):
-                h += rama(clase, x, y, .25 + k * .53 + .2 * (next(a) - .5), largo, r * .46, 3 if largo > 40 else 2)
-            h += f'<path class="{clase} brazo" d="M{x} {y}C{x + 6} {y + 50} {x - 14} 330 {x + 8} 345" stroke-width="{r * .5:.0f}"/>'
-            if previo:  # el axón llega casi hasta la siguiente
-                px, py = previo
-                h += f'<path class="{clase} brazo" d="M{px} {py}C{px + 90} {py + 48} {x - 120} {y + 62} {x - r - 26} {y + 12}" stroke-width="{r * .2:.1f}"/><circle class="{"oro" if clase == "p" else "rosa"}" cx="{x - r - 20}" cy="{y + 10}" r="{r * .27:.1f}"/>'
-            previo = (x, y)
-            cuerpos += f'<circle class="{clase}" cx="{x}" cy="{y}" r="{r}"/><circle class="{"rosa" if clase == "p" else "f"}" cx="{x}" cy="{y}" r="{r * .42:.0f}"/>'
-        h, cuerpos = h + cuerpos, ""
+    def reverso(x, y, w, giro, papel, tapa, lacre):
+        alto = round(w * .6)
+        return (f'<g transform="translate({x} {y}) rotate({giro}) translate({-w / 2:g} 0)">' + caja("sombra", 5, 5, w, alto) + caja(papel, 0, 0, w, alto)
+                + f'<path class="doblez" d="M0 {alto}L{w * .42:g} {alto * .5:g}M{w} {alto}L{w * .58:g} {alto * .5:g}"/><path class="{tapa}" d="M0 0H{w}L{w * .54:g} {alto * .58:g}q{-w * .04:g} {alto * .05:g} {-w * .08:g} 0Z"/>'
+                + f'<circle class="{lacre}" cx="{w / 2:g}" cy="{alto * .56:g}" r="15"/><g transform="translate({w / 2:g} {alto * .56:g}) scale(.62)">{corazon}</g></g>')
+
+    # de derecha a izquierda, para que cada carta deje ver el sello de la que sigue
+    h = reverso(1335, 62, 260, 8, "blanco", "crema", "oro") + carta(1120, 52, 260, -6, "crema", "unam", atomo) + reverso(905, 124, 240, -9, "r", "q", "rosa")
+    h += carta(1400, 190, 260, -7, "crema", "verde", corazon) + carta(1180, 176, 270, 5, "blanco", "rosa", celula) + reverso(985, 206, 240, -5, "blanco", "crema", "rosa")
+    h += carta(770, 200, 240, 6, "crema", "oro", curva) + reverso(585, 236, 220, -6, "r", "q", "oro") + carta(400, 250, 220, 5, "blanco", "cian", molecula)
+    h += reverso(215, 268, 210, -6, "blanco", "crema", "rosa") + carta(50, 262, 210, 4, "crema", "verde", libro)
     return h
 
 
-PORTADAS = {"contacto": neuronas, "profesional": puerto, "academicos": dipolo, "docencia": salon, "personales": vellosidades,
+PORTADAS = {"contacto": cartas, "profesional": ciudad, "academicos": dipolo, "docencia": salon, "personales": vellosidades,
             "formacion": libros, "habilidades": latido, "actividades": vacunas}

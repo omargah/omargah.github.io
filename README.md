@@ -4,7 +4,7 @@ Se publica con GitHub Pages en https://omargah.github.io
 
 ## Cómo actualizarla
 
-1. Edita `trayectoria.json`: cada pestaña, sus grupos, sus entradas y los destacados de la portada. `"actual": true` pone un aro alrededor del icono y agrega la entrada a la lista "Ahora" de Inicio; dentro de la entrada, `"ahora"` cambia el título que sale ahí, y la lista `"ahora"` del inicio del archivo pone el orden. `"tono": "medicina"` pinta de rosa lo que toca salud. `"servicios"` es la sección "Trabajo por proyecto" y `"contacto"` son las opciones de la pestaña Contacto: con `"asunto"` abren un correo, con `"liga"` llevan a otra página (ahí va el canal o la futura página de Hipatia). Un grupo con `"copia"` repite entradas de otra pestaña.
+1. Edita `trayectoria.json`: cada pestaña, sus grupos, sus entradas y los destacados de la portada. `"actual": true` pone un aro alrededor del icono y agrega la entrada a la lista "Ahora" de Inicio; dentro de la entrada, `"ahora"` cambia el título que sale ahí, y la lista `"ahora"` del inicio del archivo pone el orden. `"tono": "medicina"` pinta de rosa lo que toca salud. `"servicios"` es la sección "Trabajo por proyecto" y `"contacto"` son las opciones de la pestaña Contacto: con `"asunto"` abren un correo, con `"liga"` llevan a otra página (ahí va el canal o la futura página de Hipatia). Un grupo con `"copia"` repite entradas de otra pestaña. En Habilidades, `"lista"` tiene las áreas; cada una lleva sus habilidades en `"sabe"` y enlaces a los trabajos donde se ven en `"ejemplos"`.
 2. La presentación, el contacto y la fecha del pie están en `plantilla.html`.
 3. Corre `python3 build.py`, que vuelve a escribir `index.html`. No edites `index.html` a mano.
 
