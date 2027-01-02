@@ -152,6 +152,6 @@
     }
    ]
   },
-  {"id": "contacto", "titulo": "Contacto", "contacto": true}
+  {"id": "contacto", "titulo": "Contacto", "contacto": true, "saludo": "Soy Omar. Cuéntame qué necesitas y vemos cómo te puedo ayudar."}
  ]
 }

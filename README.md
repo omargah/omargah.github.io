@@ -12,6 +12,8 @@ Cada pestaña y cada entrada tienen enlace directo: `/#profesional`, `/#covid`.
 
 `casos-diarios.json` guarda la curva de la portada: casos confirmados de COVID-19 por día en México, del 26 de febrero de 2020 al 24 de junio de 2023, en promedio de siete días. Se leyó de la gráfica del Proyecto Terminal (datos de la DGE), por lo que cada valor es aproximado.
 
+`foto.jpg` es el retrato de Inicio y Contacto. Para cambiarlo, pon otra foto cuadrada con ese mismo nombre.
+
 Las letras son STIX Two Text y Libre Franklin, con licencia SIL Open Font License (carpeta `fonts`).
 
 `dibujos.py` hace las ilustraciones de los trabajos destacados. Si agregas un destacado, necesita su dibujo ahí.

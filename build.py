@@ -76,6 +76,7 @@ def panel(p):
     if t := p.get("llamada"):
         h += f'<p class="llamada">{e(t[0])} <a class="boton" href="#{t[2]}">{e(t[1])}</a></p>'
     if p.get("contacto"):
+        h += f'<div class="saludo"><img class="foto" src="foto.jpg" width="640" height="640" alt="Retrato de Omar García"><p>{e(p["saludo"])}</p></div>'
         h += '<div class="servicios"><ul>' + "".join(map(via, datos["contacto"])) + "</ul></div>"
     return f'<section class="panel" id="p-{p["id"]}" data-panel="{p["id"]}">\n{portada}<div class="hoja cuerpo">\n{h}\n</div></section>'
 
